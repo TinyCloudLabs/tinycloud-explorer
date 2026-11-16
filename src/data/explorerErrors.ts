@@ -1,6 +1,7 @@
 export type ExplorerFailureKind =
   | "cancelled-auth"
   | "denied-capability"
+  | "narrowed-approval"
   | "expired-session"
   | "network-error"
   | "unsupported-resource"

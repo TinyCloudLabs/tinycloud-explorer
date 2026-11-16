@@ -1,5 +1,5 @@
-import { OpenKey, OpenKeyProvider, type AuthResult } from "@openkey/sdk";
-import { providers } from "ethers";
+import { OpenKey, type AuthResult } from "@openkey/sdk";
+import { OpenKeyAddressProvider, refuseNarrowedApproval } from "./openkeySignIn";
 import {
   TinyCloudWeb,
   type Manifest,
@@ -52,7 +52,7 @@ interface RealExplorerDataSourceConfig {
   createTinyCloudWeb?: (
     auth: AuthResult,
     openkey: OpenKey,
-    web3Provider: providers.Web3Provider,
+    provider: OpenKeyAddressProvider,
   ) => Promise<TinyCloudWeb> | TinyCloudWeb;
 }
 
@@ -357,19 +357,22 @@ export class RealExplorerDataSource implements ExplorerDataSource {
   }
 
   private async makeTinyCloudWeb(openkey: OpenKey, auth: AuthResult): Promise<TinyCloudWeb> {
-    const web3Provider = new providers.Web3Provider(
-      new OpenKeyProvider(openkey, auth) as unknown as providers.ExternalProvider,
-    );
+    const provider = new OpenKeyAddressProvider(auth.address);
     const create = this.config.createTinyCloudWeb;
-    if (create) return create(auth, openkey, web3Provider);
+    if (create) return create(auth, openkey, provider);
 
-    const tcw = new TinyCloudWeb({
-      providers: {
-        web3: {
-          driver: web3Provider,
-        },
-      },
-      provider: web3Provider,
+    // The SDK accepts an approval the owner narrowed; Explorer refuses it so no narrowed session is built.
+    const authorize = openkey.authorizeTinyCloud.bind(openkey);
+    openkey.authorizeTinyCloud = async (request, options) => {
+      const result = await authorize(request, options);
+      refuseNarrowedApproval(request, result);
+      return result;
+    };
+
+    return new TinyCloudWeb({
+      // Sign-in goes through OpenKey's versioned `authorizeTinyCloud`, never byte-exact `signMessage`.
+      openkey: { client: openkey },
+      provider,
       tinycloudHosts: [this.config.tinycloudHost],
       tinycloudFallbackHosts: null,
       tinycloudRegistryUrl: null,
@@ -384,8 +387,6 @@ export class RealExplorerDataSource implements ExplorerDataSource {
       persistSession: true,
       manifest: createExplorerManifest(this.config.spacePrefix ?? "applications"),
     });
-    tcw.provider = web3Provider;
-    return tcw;
   }
 
   private preferredSpaceName(): string | null {

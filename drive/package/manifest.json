@@ -1,0 +1,59 @@
+{
+ "manifest_version": 1,
+ "app_id": "xyz.tinycloud.tinydrive",
+ "name": "TinyDrive",
+ "description": "See your TinyCloud like a drive: spaces as drives, apps as folders, records as files, and who has access. Read only.",
+ "space": "default",
+ "defaults": false,
+ "includePublicSpace": false,
+ "expiry": "8h",
+ "knowledge": true,
+ "permissions": [
+  {
+   "service": "tinycloud.kv",
+   "space": "default",
+   "path": "",
+   "skipPrefix": true,
+   "actions": [
+    "get",
+    "list",
+    "metadata"
+   ],
+   "description": "List and read the records in My files (your default space), with their size. Read only."
+  },
+  {
+   "service": "tinycloud.delegation",
+   "space": "default",
+   "path": "",
+   "skipPrefix": true,
+   "actions": [
+    "list"
+   ],
+   "description": "See the grants you gave, to show who has access to each folder. It can't change them."
+  },
+  {
+   "service": "tinycloud.kv",
+   "space": "applications",
+   "path": "",
+   "skipPrefix": true,
+   "actions": [
+    "get",
+    "list",
+    "metadata"
+   ],
+   "description": "List and read the records in Apps (your applications space), with their size. Read only."
+  },
+  {
+   "service": "tinycloud.kv",
+   "space": "agents",
+   "path": "",
+   "skipPrefix": true,
+   "actions": [
+    "get",
+    "list",
+    "metadata"
+   ],
+   "description": "List and read the records in Agents (your agents space), with their size. Read only."
+  }
+ ]
+}

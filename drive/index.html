@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f3">
+<title>TinyDrive</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="webapp.json">
+<meta name="apple-mobile-web-app-title" content="TinyDrive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.openkey.so https://openkey.so https://tee.node.tinycloud.xyz; frame-src https://openkey.so; child-src https://openkey.so; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="home"><img class="logo" src="icon-192.png" alt="" width="30" height="30"><span>TinyDrive</span></a>
+  <form id="searchform" class="search" role="search">
+    <input id="q" type="search" placeholder="Search in this drive" autocomplete="off" enterkeyhint="search">
+  </form>
+</header>
+<section id="signin" class="signin">
+  <div class="signin-card">
+    <img class="signin-logo" src="icon-192.png" alt="TinyDrive" width="84" height="84">
+    <h1>TinyDrive</h1>
+    <p>See your TinyCloud like a drive. Sign in with your passkey once: TinyDrive can then <b>read</b> Apps, My files and Agents, and see who has access. This sign-in can't add, change or delete anything. To add files to My files, you approve that later. The sign-in ends when you close this tab.</p>
+    <button type="button" id="signin-btn" class="signin-btn" disabled>Sign in with OpenKey</button>
+    <p id="signin-note" class="signin-note" role="status"></p>
+    <div class="install">
+      <button type="button" id="install-btn" class="install-btn">Install in my TinyCloud</button>
+      <p class="install-note">Stores TinyDrive itself in your Apps space (its own folder only) and adds it to your list of apps, so TinyCloud One can open it. One approval; it can't touch anything else.</p>
+      <p id="install-status" class="signin-note" role="status"></p>
+    </div>
+  </div>
+</section>
+<section id="onewait" class="signin" hidden>
+  <div class="signin-card">
+    <p id="onewait-note" class="signin-note" role="status">Opening your TinyCloud…</p>
+    <button type="button" id="onewait-btn" class="signin-btn" hidden>Try again</button>
+  </div>
+</section>
+<div class="shell" hidden>
+  <nav id="drives" class="drives" aria-label="Drives"></nav>
+  <main>
+    <p id="demo" class="demo" hidden>Synthetic demo data. Nothing here is anyone's real record.</p>
+    <div class="bar">
+      <ol id="crumbs" class="crumbs" aria-label="Where you are"></ol>
+      <span class="tools">
+        <button type="button" id="uploadbtn" class="pill" hidden>Upload</button>
+        <button type="button" id="folderbtn" class="pill" hidden>New folder</button>
+        <button type="button" id="accessbtn" class="pill">Who has access</button>
+      </span>
+      <input type="file" id="filepick" multiple hidden>
+    </div>
+    <p id="readonly" class="readonly">Read only. TinyDrive can't change or delete anything.</p>
+    <p id="upnote" class="status upnote" role="status" hidden></p>
+    <div class="head row" aria-hidden="true"><span></span><span>Name</span><span class="c-date">Modified</span><span class="c-size">Size</span></div>
+    <ul id="list" class="list" aria-live="polite"></ul>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</div>
+<div id="sheet" class="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title"></h2><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></header>
+    <p id="sheet-sub" class="sub"></p>
+    <div id="sheet-body" class="body"></div>
+  </section>
+</div>
+<script src="drive.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

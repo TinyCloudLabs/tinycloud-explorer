@@ -1,0 +1,4 @@
+# Who may show TinyDrive in a frame: TinyCloud One only (and TinyDrive itself). For hosts that read this file
+# (Cloudflare Pages). TinyDrive also checks its parent in the page (web/src/embed.js) before it says hello.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://tinycloud.one

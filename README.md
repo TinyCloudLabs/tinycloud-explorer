@@ -1,5 +1,12 @@
 # TinyCloud Explorer
 
+> **explorer.tinycloud.xyz now serves Drive.** Drive (TinyDrive) shows your TinyCloud as drives, folders and files,
+> and lets you add files to your own space. The built Drive files are in `drive/`; the Explorer's source stays here.
+> Deploy Drive: run the "Deploy Drive" workflow (`.github/workflows/deploy-drive.yml`) by hand from `main`.
+> Bring the Explorer back: run "Deploy Explorer" (`deploy.yml`), or roll back the deployment in Cloudflare Pages.
+> `drive/` is a copy of TinyDrive's `static-web/` after `cd web && npm ci && node build.mjs`, without `names.json`
+> (that file names keys from one person's machine and must never be published).
+
 TinyCloud Explorer is a spatial, evidence-aware browser for TinyCloud spaces,
 SQL resources, and key-value data.
 

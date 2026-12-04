@@ -1,0 +1,33 @@
+name: Deploy Drive
+
+# explorer.tinycloud.xyz serves Drive (TinyDrive) in place of the Explorer. This deploys the built Drive files in
+# `drive/` to the same Pages project. It runs only when someone starts it by hand, from `main`.
+# Undo: run "Deploy Explorer" (deploy.yml), or roll back to the earlier deployment in Cloudflare Pages.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The same group as deploy.yml, so Drive and Explorer never deploy at the same time.
+  group: explorer-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check the Drive files
+        run: |
+          test -s drive/index.html && test -s drive/drive.bundle.js && test -s drive/_headers
+          # names.json holds key names from one person's own machine: it must never be published.
+          test ! -e drive/names.json
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bunx wrangler@4.123.0 pages deploy drive --project-name tinycloud-explorer --branch main --commit-hash "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

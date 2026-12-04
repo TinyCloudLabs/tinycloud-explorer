@@ -1,0 +1,20 @@
+{
+ "app": [
+  "index.html",
+  "app.js",
+  "app.css",
+  "drive.bundle.js",
+  "webapp.json",
+  "icon-180.png",
+  "icon-192.png",
+  "icon-32.png",
+  "icon-512.png",
+  "icon-maskable-512.png"
+ ],
+ "knowledge": [
+  "app.md",
+  "files.md",
+  "index.md",
+  "log.md"
+ ]
+}
